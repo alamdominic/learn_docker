@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docker Commands</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/index_style.css">
+</head>
+<body>
+<header>
+  <div class="whale">🐳</div>
+  <h1>Docker CLI</h1>
+  <p>// comandos esenciales</p>
+</header>
+
+<div class="grid">
+
+  <div class="section-title">Imágenes</div>
+
+  <div class="card">
+    <div class="dot cyan"></div>
+    <div class="content">
+      <div class="cmd">docker pull &lt;imagen&gt;</div>
+      <div class="desc">Descarga una imagen desde Docker Hub u otro registro.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot cyan"></div>
+    <div class="content">
+      <div class="cmd">docker build -t &lt;nombre&gt; .</div>
+      <div class="desc">Construye una imagen a partir de un Dockerfile en el directorio actual.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot cyan"></div>
+    <div class="content">
+      <div class="cmd">docker images</div>
+      <div class="desc">Lista todas las imágenes disponibles localmente.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot cyan"></div>
+    <div class="content">
+      <div class="cmd">docker rmi &lt;imagen&gt;</div>
+      <div class="desc">Elimina una imagen local por nombre o ID.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot cyan"></div>
+    <div class="content">
+      <div class="cmd">docker push &lt;imagen&gt;</div>
+      <div class="desc">Sube una imagen a Docker Hub o a un registro remoto.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Contenedores</div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker run &lt;imagen&gt;</div>
+      <div class="desc">Crea y arranca un contenedor nuevo a partir de una imagen.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker run -d -p 80:80 &lt;imagen&gt;</div>
+      <div class="desc">Ejecuta en background (-d) y mapea puertos del host al contenedor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker ps</div>
+      <div class="desc">Muestra los contenedores que están corriendo en este momento.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker ps -a</div>
+      <div class="desc">Lista todos los contenedores, incluidos los detenidos.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker stop &lt;id&gt;</div>
+      <div class="desc">Detiene un contenedor en ejecución de forma controlada.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker start &lt;id&gt;</div>
+      <div class="desc">Reinicia un contenedor que estaba detenido.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot green"></div>
+    <div class="content">
+      <div class="cmd">docker restart &lt;id&gt;</div>
+      <div class="desc">Detiene y vuelve a arrancar un contenedor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot red"></div>
+    <div class="content">
+      <div class="cmd">docker rm &lt;id&gt;</div>
+      <div class="desc">Elimina un contenedor detenido permanentemente.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Inspección y logs</div>
+
+  <div class="card">
+    <div class="dot yellow"></div>
+    <div class="content">
+      <div class="cmd">docker logs &lt;id&gt;</div>
+      <div class="desc">Muestra la salida estándar (stdout/stderr) de un contenedor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot yellow"></div>
+    <div class="content">
+      <div class="cmd">docker exec -it &lt;id&gt; bash</div>
+      <div class="desc">Abre una terminal interactiva dentro de un contenedor en ejecución.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot yellow"></div>
+    <div class="content">
+      <div class="cmd">docker inspect &lt;id&gt;</div>
+      <div class="desc">Devuelve información detallada en JSON sobre el contenedor o imagen.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot yellow"></div>
+    <div class="content">
+      <div class="cmd">docker stats</div>
+      <div class="desc">Monitorea en tiempo real el uso de CPU, memoria y red de los contenedores.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Volúmenes y redes</div>
+
+  <div class="card">
+    <div class="dot purple"></div>
+    <div class="content">
+      <div class="cmd">docker volume create &lt;nombre&gt;</div>
+      <div class="desc">Crea un volumen persistente para guardar datos fuera del contenedor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot purple"></div>
+    <div class="content">
+      <div class="cmd">docker volume ls</div>
+      <div class="desc">Lista todos los volúmenes disponibles en el sistema.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot purple"></div>
+    <div class="content">
+      <div class="cmd">docker network create &lt;nombre&gt;</div>
+      <div class="desc">Crea una red virtual para que los contenedores se comuniquen entre sí.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot purple"></div>
+    <div class="content">
+      <div class="cmd">docker network ls</div>
+      <div class="desc">Lista todas las redes de Docker disponibles.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Docker Compose</div>
+
+  <div class="card">
+    <div class="dot orange"></div>
+    <div class="content">
+      <div class="cmd">docker compose up</div>
+      <div class="desc">Levanta todos los servicios definidos en docker-compose.yml.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot orange"></div>
+    <div class="content">
+      <div class="cmd">docker compose down</div>
+      <div class="desc">Detiene y elimina los contenedores, redes y volúmenes del compose.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot orange"></div>
+    <div class="content">
+      <div class="cmd">docker compose build</div>
+      <div class="desc">Construye o reconstruye las imágenes del docker-compose.yml.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Limpieza</div>
+
+  <div class="card">
+    <div class="dot red"></div>
+    <div class="content">
+      <div class="cmd">docker system prune</div>
+      <div class="desc">Elimina contenedores detenidos, redes huérfanas e imágenes sin uso.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dot red"></div>
+    <div class="content">
+      <div class="cmd">docker image prune</div>
+      <div class="desc">Borra imágenes intermedias o "dangling" que ya no se usan.</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
